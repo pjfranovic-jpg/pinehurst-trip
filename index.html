@@ -192,6 +192,10 @@
   .tee-tk .tt{font-family:'JetBrains Mono',monospace; font-size:1.6rem; font-weight:700; letter-spacing:-.02em; margin-top:6px; color:var(--pine-dark);}
   .tee-tk .tt .flap{font-size:1.2rem; padding:3px 2px; min-width:.8em;}
   .tee-tk .perf{border-top:1.5px dashed var(--line); margin:10px 0 10px;}
+  .tee-tk .grp-lbl{font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; color:var(--brass-dark); margin-bottom:4px;}
+  .tee-tk .foursome{list-style:none; font-size:12.5px; line-height:1.8; font-weight:600;}
+  .tee-tk .foursome li{display:flex; gap:7px; align-items:baseline;}
+  .tee-tk .foursome .n{font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--brass-dark); width:14px; font-weight:700;}
   .tee-tk .grp{font-size:12.5px; font-weight:600; display:flex; gap:8px; align-items:baseline;}
   .tee-tk .grp .n{font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--brass-dark); font-weight:700;}
   .tee-tk .grp em{font-style:normal; font-weight:500; opacity:.55;}
@@ -386,12 +390,48 @@
   .payne-replay{cursor:pointer;}
 
   /* No. 10 mine cart */
-  .dossier[data-course="no10"]{padding-bottom:58px;}
+  .dossier.tracked{padding-bottom:62px;}
+  .loop-track{position:absolute; left:28px; right:28px; bottom:12px; height:46px; pointer-events:none; overflow:visible;}
+  .loop-track *{animation-play-state:paused !important;}
+  .loop-track.run *{animation-play-state:running !important;}
+  .loop-track .ground{position:absolute; left:0; right:0; bottom:2px; border-bottom:2px dashed rgba(62,91,69,.3);}
+  /* No. 5: tee shot over the pond, every other one gets wet */
+  .n5-pond{position:absolute; left:38%; width:24%; bottom:-3px; height:12px; border-radius:50%; background:rgba(74,124,160,.45);}
+  .n5-pine{position:absolute; bottom:2px; width:13px; height:16px; color:var(--pine);}
+  .n5-pine.big{width:17px; height:21px;}
+  .flagpin{position:absolute; bottom:2px; width:14px; height:26px;}
+  .n5-x{position:absolute; left:0; bottom:4px; animation:n5x 9s infinite;}
+  .n5-y{width:8px; height:8px; margin-left:-4px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff,#cfcfcf); box-shadow:0 1px 2px rgba(0,0,0,.35); animation:n5y 9s infinite;}
+  @keyframes n5x{0%{left:4%; opacity:1; animation-timing-function:linear;} 22%{left:86%; animation-timing-function:ease-out;} 30%{left:89%; opacity:1;} 44%{left:89%; opacity:0;} 50%{left:4%; opacity:0; animation-timing-function:linear;} 51%{left:4%; opacity:1; animation-timing-function:linear;} 66%{left:50%; opacity:1;} 68%{left:50%; opacity:0;} 100%{left:50%; opacity:0;}}
+  @keyframes n5y{0%{transform:translateY(0); animation-timing-function:cubic-bezier(.3,.7,.5,1);} 11%{transform:translateY(-38px); animation-timing-function:cubic-bezier(.5,0,.7,.3);} 22%{transform:translateY(0);} 51%{transform:translateY(0); animation-timing-function:cubic-bezier(.3,.7,.5,1);} 58.5%{transform:translateY(-34px); animation-timing-function:cubic-bezier(.5,0,.7,.3);} 66%{transform:translateY(0);} 68%{transform:translateY(6px);} 100%{transform:translateY(6px);}}
+  .n5-ripple{position:absolute; left:50%; bottom:1px; width:30px; height:9px; margin-left:-15px; border:1.5px solid rgba(74,124,160,.85); border-radius:50%; opacity:0; animation:n5rip 9s infinite;}
+  .n5-ripple.r2{animation-delay:.25s;}
+  @keyframes n5rip{0%,66%{opacity:0; transform:scale(.2);} 67%{opacity:.9; transform:scale(.3);} 80%{opacity:0; transform:scale(1.8);} 100%{opacity:0;}}
+  .n5-plop{position:absolute; left:50%; bottom:16px; transform:translateX(-50%); font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:rgba(74,124,160,.95); opacity:0; animation:n5plop 9s infinite;}
+  @keyframes n5plop{0%,66%{opacity:0; transform:translate(-50%,4px);} 70%{opacity:1; transform:translate(-50%,0);} 84%{opacity:1;} 90%,100%{opacity:0;}}
+  /* The Cradle: one ball hops all nine par 3s, music on */
+  .cr-flag{position:absolute; bottom:2px; width:10px; height:18px;}
+  .cr-x{position:absolute; left:0; bottom:4px; animation:crx 9s linear infinite;}
+  .cr-y{width:8px; height:8px; margin-left:-4px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff,#cfcfcf); box-shadow:0 1px 2px rgba(0,0,0,.35); animation:cry 1s infinite;}
+  @keyframes crx{0%{left:2%; opacity:0;} 2%{opacity:1;} 97%{opacity:1;} 100%{left:96%; opacity:0;}}
+  @keyframes cry{0%{transform:translateY(0); animation-timing-function:cubic-bezier(.3,.7,.5,1);} 50%{transform:translateY(-24px); animation-timing-function:cubic-bezier(.5,0,.7,.3);} 100%{transform:translateY(0);}}
+  .cr-note{position:absolute; bottom:6px; font-size:15px; color:var(--brass-dark); opacity:0; animation:crnote 3.6s ease-out infinite;}
+  @keyframes crnote{0%{opacity:0; transform:translate(0,0) rotate(-10deg);} 15%{opacity:.9;} 100%{opacity:0; transform:translate(14px,-40px) rotate(14deg);}}
+  /* No. 2: the 1999 putt drops, every time */
+  .n2-line{position:absolute; left:4%; right:20%; bottom:5px; border-bottom:1.5px dotted rgba(62,91,69,.35);}
+  .n2-cup{position:absolute; left:80%; bottom:1px; width:14px; height:6px; margin-left:-7px; border-radius:50%; background:#22362A;}
+  .n2-pin{position:absolute; left:80%; bottom:3px; width:14px; height:28px; margin-left:-1px;}
+  .n2-x{position:absolute; left:0; bottom:5px; animation:n2x 7s infinite;}
+  .n2-y{width:8px; height:8px; margin-left:-4px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff,#cfcfcf); box-shadow:0 1px 2px rgba(0,0,0,.35); animation:n2y 7s infinite;}
+  @keyframes n2x{0%{left:4%; opacity:0;} 4%{left:4%; opacity:1; animation-timing-function:cubic-bezier(.25,.6,.35,1);} 50%{left:80%; opacity:1;} 100%{left:80%; opacity:0;}}
+  @keyframes n2y{0%,49%{transform:translateY(0) scale(1); opacity:1;} 54%{transform:translateY(5px) scale(.6); opacity:0;} 100%{opacity:0;}}
+  .n2-pop{position:absolute; left:80%; bottom:14px; transform:translateX(-50%); white-space:nowrap; font-family:'Fraunces',serif; font-weight:600; font-size:13px; color:var(--pine-dark); opacity:0; animation:n2pop 7s infinite;}
+  @keyframes n2pop{0%,52%{opacity:0; transform:translate(-50%,6px) scale(.7);} 58%{opacity:1; transform:translate(-50%,0) scale(1.1);} 62%{transform:translate(-50%,0) scale(1);} 86%{opacity:1;} 94%,100%{opacity:0;}}
   .cart-track{position:absolute; left:0; right:0; bottom:14px; height:34px; pointer-events:none;}
   .cart-track::before{content:""; position:absolute; left:0; right:0; bottom:2px; border-bottom:2px dashed rgba(217,87,74,.35);}
   .cart{position:absolute; bottom:4px; left:-70px; width:58px; height:30px;}
-  .cart.go{animation:cartroll 7s cubic-bezier(.45,.05,.55,.95) forwards;}
-  @keyframes cartroll{from{left:-70px;}to{left:calc(100% + 20px);}}
+  .cart.go{animation:cartroll 6s cubic-bezier(.45,.05,.55,.95) infinite;}
+  @keyframes cartroll{0%{left:-70px;} 88%{left:calc(100% + 20px);} 100%{left:calc(100% + 20px);}}
   .cart .wheel{transform-box:fill-box; transform-origin:center;}
   .cart.go .wheel{animation:wspin .5s linear infinite;}
   @keyframes wspin{to{transform:rotate(360deg);}}
@@ -421,7 +461,7 @@
   body.party section{animation:wiggle .45s ease-in-out infinite;}
   @media (prefers-reduced-motion: reduce){
     .js-anim .dossier-logo, .js-anim .to-book .chip img{opacity:1; transform:none;}
-    .turtle .tb-ball, .cart-track{display:none;}
+    .turtle .tb-ball, .cart-track, .loop-track{display:none;}
     body.party, body.party section{animation:none;}
   }
 
@@ -719,7 +759,7 @@
           <div class="slabel">Golf &middot; Morning &middot; Confirmed</div>
           <div class="stitle"><img src="img/logo-no10.png" alt="">No. 10</div>
           <div class="sdetail">Tom Doak&rsquo;s sand-mine course, about five miles south of the village. We&rsquo;ve asked for the same caddies here and on Sunday&rsquo;s No. 2.</div>
-          <div class="tees"><div class="tee-tk"><span class="cad">Same caddies</span><div class="ctag"><img src="img/logo-no10.png" alt="">No. 10</div><div class="tt">10:36 AM</div><div class="perf"></div><div class="grp"><span class="n">01</span>Group 1 <em>&middot; pairings to come</em></div></div><div class="tee-tk"><span class="cad">Same caddies</span><div class="ctag"><img src="img/logo-no10.png" alt="">No. 10</div><div class="tt">10:48 AM</div><div class="perf"></div><div class="grp"><span class="n">02</span>Group 2 <em>&middot; pairings to come</em></div></div><div class="tee-tk"><span class="cad">Same caddies</span><div class="ctag"><img src="img/logo-no10.png" alt="">No. 10</div><div class="tt">11:00 AM</div><div class="perf"></div><div class="grp"><span class="n">03</span>Group 3 <em>&middot; pairings to come</em></div></div></div>
+          <div class="tees"><div class="tee-tk"><span class="cad">Same caddies</span><div class="ctag"><img src="img/logo-no10.png" alt="">No. 10</div><div class="tt">10:36 AM</div><div class="perf"></div><div class="grp-lbl">Group 1</div><ul class="foursome"><li><span class="n">01</span>P.J. Franovic</li><li><span class="n">02</span>John Kelly</li><li><span class="n">03</span>Jon Robledo</li><li><span class="n">04</span>Max Pearlstein</li></ul></div><div class="tee-tk"><span class="cad">Same caddies</span><div class="ctag"><img src="img/logo-no10.png" alt="">No. 10</div><div class="tt">10:48 AM</div><div class="perf"></div><div class="grp-lbl">Group 2</div><ul class="foursome"><li><span class="n">01</span>Matt Sidie</li><li><span class="n">02</span>Leo Mihalkovitz</li><li><span class="n">03</span>Brian Dempsey</li><li><span class="n">04</span>Joe Favata</li></ul></div><div class="tee-tk"><span class="cad">Same caddies</span><div class="ctag"><img src="img/logo-no10.png" alt="">No. 10</div><div class="tt">11:00 AM</div><div class="perf"></div><div class="grp-lbl">Group 3</div><ul class="foursome"><li><span class="n">01</span>Ricky Fleisner</li><li><span class="n">02</span>John Piccolo</li><li><span class="n">03</span>Blake Rumley</li><li><span class="n">04</span>Mick DiPeri</li></ul></div></div>
         </div>
       </div>
       <div class="sstop">
@@ -769,7 +809,7 @@
           <div class="slabel">Golf &middot; Morning &middot; Confirmed</div>
           <div class="stitle"><img src="img/logo-putterboy.png" alt="">No. 5</div>
           <div class="sdetail">Ellis Maples&rsquo; parkland course: tall pines, more water than anywhere else at Pinehurst, and the Cathedral Hole on 14.</div>
-          <div class="tees"><div class="tee-tk"><div class="ctag"><img src="img/logo-putterboy.png" alt="">No. 5</div><div class="tt">10:32 AM</div><div class="perf"></div><div class="grp"><span class="n">01</span>Group 1 <em>&middot; pairings to come</em></div></div><div class="tee-tk"><div class="ctag"><img src="img/logo-putterboy.png" alt="">No. 5</div><div class="tt">10:40 AM</div><div class="perf"></div><div class="grp"><span class="n">02</span>Group 2 <em>&middot; pairings to come</em></div></div><div class="tee-tk"><div class="ctag"><img src="img/logo-putterboy.png" alt="">No. 5</div><div class="tt">10:48 AM</div><div class="perf"></div><div class="grp"><span class="n">03</span>Group 3 <em>&middot; pairings to come</em></div></div></div>
+          <div class="tees"><div class="tee-tk"><div class="ctag"><img src="img/logo-putterboy.png" alt="">No. 5</div><div class="tt">10:32 AM</div><div class="perf"></div><div class="grp-lbl">Group 1</div><ul class="foursome"><li><span class="n">01</span>P.J. Franovic</li><li><span class="n">02</span>Matt Sidie</li><li><span class="n">03</span>Ricky Fleisner</li><li><span class="n">04</span>Joe Favata</li></ul></div><div class="tee-tk"><div class="ctag"><img src="img/logo-putterboy.png" alt="">No. 5</div><div class="tt">10:40 AM</div><div class="perf"></div><div class="grp-lbl">Group 2</div><ul class="foursome"><li><span class="n">01</span>Leo Mihalkovitz</li><li><span class="n">02</span>Blake Rumley</li><li><span class="n">03</span>Max Pearlstein</li><li><span class="n">04</span>John Piccolo</li></ul></div><div class="tee-tk"><div class="ctag"><img src="img/logo-putterboy.png" alt="">No. 5</div><div class="tt">10:48 AM</div><div class="perf"></div><div class="grp-lbl">Group 3</div><ul class="foursome"><li><span class="n">01</span>Jon Robledo</li><li><span class="n">02</span>Mick DiPeri</li><li><span class="n">03</span>Brian Dempsey</li><li><span class="n">04</span>John Kelly</li></ul></div></div>
         </div>
       </div>
       <div class="sstop">
@@ -818,8 +858,8 @@
         <div>
           <div class="slabel">Golf &middot; Warm-up &middot; Confirmed</div>
           <div class="stitle"><img src="img/logo-cradle.png" alt="">The Cradle</div>
-          <div class="sdetail">Nine par 3s, music on, closest to the pin on every hole. About an hour, then we walk to No. 2.</div>
-          <div class="tees"><div class="tee-tk"><div class="ctag"><img src="img/logo-cradle.png" alt="">The Cradle</div><div class="tt">9:45 AM</div><div class="perf"></div><div class="grp"><span class="n">01</span>Group 1 <em>&middot; pairings to come</em></div></div><div class="tee-tk"><div class="ctag"><img src="img/logo-cradle.png" alt="">The Cradle</div><div class="tt">9:55 AM</div><div class="perf"></div><div class="grp"><span class="n">02</span>Group 2 <em>&middot; pairings to come</em></div></div></div>
+          <div class="sdetail">Nine par 3s, music on, closest to the pin on every hole. Groups get set on the spot. About an hour, then we walk to No. 2.</div>
+          <div class="tees"><div class="tee-tk"><div class="ctag"><img src="img/logo-cradle.png" alt="">The Cradle</div><div class="tt">9:45 AM</div><div class="perf"></div><div class="grp-lbl">Group 1</div><div class="grp"><em>Set on the spot</em></div></div><div class="tee-tk"><div class="ctag"><img src="img/logo-cradle.png" alt="">The Cradle</div><div class="tt">9:55 AM</div><div class="perf"></div><div class="grp-lbl">Group 2</div><div class="grp"><em>Set on the spot</em></div></div></div>
         </div>
       </div>
       <div class="sstop">
@@ -828,7 +868,7 @@
           <div class="slabel">Golf &middot; Midday &middot; Confirmed</div>
           <div class="stitle"><img src="img/logo-no2.png" alt="">No. 2</div>
           <div class="sdetail">Four U.S. Opens, turtleback greens and no rough. Same caddies as Friday, requested.</div>
-          <div class="tees"><div class="tee-tk"><span class="cad">Same caddies</span><div class="ctag"><img src="img/logo-no2.png" alt="">No. 2</div><div class="tt">11:50 AM</div><div class="perf"></div><div class="grp"><span class="n">01</span>Group 1 <em>&middot; pairings to come</em></div></div><div class="tee-tk"><span class="cad">Same caddies</span><div class="ctag"><img src="img/logo-no2.png" alt="">No. 2</div><div class="tt">12:00 PM</div><div class="perf"></div><div class="grp"><span class="n">02</span>Group 2 <em>&middot; pairings to come</em></div></div><div class="tee-tk"><span class="cad">Same caddies</span><div class="ctag"><img src="img/logo-no2.png" alt="">No. 2</div><div class="tt">12:10 PM</div><div class="perf"></div><div class="grp"><span class="n">03</span>Group 3 <em>&middot; pairings to come</em></div></div></div>
+          <div class="tees"><div class="tee-tk"><span class="cad">Same caddies</span><div class="ctag"><img src="img/logo-no2.png" alt="">No. 2</div><div class="tt">11:50 AM</div><div class="perf"></div><div class="grp-lbl">Group 1</div><ul class="foursome"><li><span class="n">01</span>P.J. Franovic</li><li><span class="n">02</span>Leo Mihalkovitz</li><li><span class="n">03</span>Brian Dempsey</li><li><span class="n">04</span>Mick DiPeri</li></ul></div><div class="tee-tk"><span class="cad">Same caddies</span><div class="ctag"><img src="img/logo-no2.png" alt="">No. 2</div><div class="tt">12:00 PM</div><div class="perf"></div><div class="grp-lbl">Group 2</div><ul class="foursome"><li><span class="n">01</span>John Kelly</li><li><span class="n">02</span>Matt Sidie</li><li><span class="n">03</span>Max Pearlstein</li><li><span class="n">04</span>John Piccolo</li></ul></div><div class="tee-tk"><span class="cad">Same caddies</span><div class="ctag"><img src="img/logo-no2.png" alt="">No. 2</div><div class="tt">12:10 PM</div><div class="perf"></div><div class="grp-lbl">Group 3</div><ul class="foursome"><li><span class="n">01</span>Joe Favata</li><li><span class="n">02</span>Ricky Fleisner</li><li><span class="n">03</span>Jon Robledo</li><li><span class="n">04</span>Blake Rumley</li></ul></div></div>
         </div>
       </div>
       <div class="sstop">
@@ -1190,17 +1230,31 @@
     var lg2=d2.querySelector('.dossier-logo'); lg2.classList.add('payne-replay'); lg2.title='1999'; lg2.addEventListener('click',payne);
   }
 
-  // ===== 13. No. 10 mine cart =====
+  // ===== 13. looping course animations (No. 10 cart, No. 5, The Cradle, No. 2) =====
+  var FLAG='<svg viewBox="0 0 14 26" class="%C"><line x1="1" y1="1" x2="1" y2="26" stroke="#22362A" stroke-width="1.4"/><path d="M1 1 L13 5 L1 9Z" fill="#B98B3A"/></svg>';
+  function track(course,cls,html){
+    var d=document.querySelector('.dossier[data-course="'+course+'"]'); if(!d||reduce) return null;
+    var t=document.createElement('div'); t.className=cls; t.setAttribute('aria-hidden','true'); t.innerHTML=html;
+    d.classList.add('tracked'); d.appendChild(t);
+    if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ t.classList.toggle('run',e.isIntersecting); }); }).observe(d); } else { t.classList.add('run'); }
+    return t;
+  }
+  // No. 10: the mine cart rolls on a constant loop
   var d10=document.querySelector('.dossier[data-course="no10"]');
   if(d10 && !reduce){
     var tr=document.createElement('div'); tr.className='cart-track'; tr.setAttribute('aria-hidden','true');
-    tr.innerHTML='<svg class="cart" viewBox="0 0 58 30"><g class="bodyc"><path d="M8 6 C 14 -2, 22 2, 28 -1 C 36 -4, 44 2, 50 6 Z" fill="#E7D3A8"/><path d="M4 6 H54 L48 21 H10 Z" fill="none" stroke="#D9574A" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 11 H46 M14 16 H44" stroke="#D9574A" stroke-width="1.6"/></g><g class="wheel"><circle cx="17" cy="25" r="4.2" fill="#FBF8F1" stroke="#D9574A" stroke-width="2"/><path d="M17 21 V29 M13 25 H21" stroke="#D9574A" stroke-width="1.2"/></g><g class="wheel"><circle cx="41" cy="25" r="4.2" fill="#FBF8F1" stroke="#D9574A" stroke-width="2"/><path d="M41 21 V29 M37 25 H45" stroke="#D9574A" stroke-width="1.2"/></g></svg>';
-    d10.appendChild(tr);
-    var cart=tr.querySelector('.cart'), rolling=false;
-    function go(){ if(rolling) return; rolling=true; cart.classList.remove('go'); void cart.getBoundingClientRect(); cart.classList.add('go'); setTimeout(function(){ rolling=false; cart.classList.remove('go'); },7100); }
-    onEnter(d10,function(){ go(); setInterval(function(){ var r=d10.getBoundingClientRect(); if(r.top<window.innerHeight && r.bottom>0) go(); },14000); },0.7);
-    d10.addEventListener('mouseenter',go);
+    tr.innerHTML='<svg class="cart go" viewBox="0 0 58 30"><g class="bodyc"><path d="M8 6 C 14 -2, 22 2, 28 -1 C 36 -4, 44 2, 50 6 Z" fill="#E7D3A8"/><path d="M4 6 H54 L48 21 H10 Z" fill="none" stroke="#D9574A" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 11 H46 M14 16 H44" stroke="#D9574A" stroke-width="1.6"/></g><g class="wheel"><circle cx="17" cy="25" r="4.2" fill="#FBF8F1" stroke="#D9574A" stroke-width="2"/><path d="M17 21 V29 M13 25 H21" stroke="#D9574A" stroke-width="1.2"/></g><g class="wheel"><circle cx="41" cy="25" r="4.2" fill="#FBF8F1" stroke="#D9574A" stroke-width="2"/><path d="M41 21 V29 M37 25 H45" stroke="#D9574A" stroke-width="1.2"/></g></svg>';
+    d10.classList.add('tracked'); d10.appendChild(tr);
   }
+  // No. 5: tee shot over the pond. One finds the green, the next finds the water.
+  var pine=function(l,big){ return '<svg class="n5-pine'+(big?' big':'')+'" style="left:'+l+'%" viewBox="0 0 100 120"><use href="#ic-pine"/></svg>'; };
+  track('no5','loop-track','<div class="ground"></div>'+pine(0,1)+pine(2.6)+pine(24)+pine(27,1)+pine(66,1)+pine(69.5)+pine(97,1)+'<div class="n5-pond"></div><div class="n5-ripple"></div><div class="n5-ripple r2"></div><div class="n5-plop">Plop</div>'+FLAG.replace('%C','flagpin" style="left:89%')+'<div class="n5-x"><div class="n5-y"></div></div>');
+  // The Cradle: one ball hops all nine holes while the music plays
+  var cf=''; for(var h=1;h<=9;h++){ cf+=FLAG.replace('%C','cr-flag" style="left:'+(2+94*h/9-0.6).toFixed(1)+'%'); }
+  var notes=''; [['8%',0],['31%',1.2],['55%',2.4],['78%',.6],['92%',1.8]].forEach(function(n,i){ notes+='<span class="cr-note" style="left:'+n[0]+'; animation-delay:'+n[1]+'s">'+(i%2?'&#9835;':'&#9834;')+'</span>'; });
+  track('cradle','loop-track','<div class="ground"></div>'+cf+notes+'<div class="cr-x"><div class="cr-y"></div></div>');
+  // No. 2: the putt on 18 drops, and it's 1999 all over again
+  track('no2','loop-track','<div class="ground"></div><div class="n2-line"></div><div class="n2-cup"></div>'+FLAG.replace('%C','n2-pin')+'<div class="n2-x"><div class="n2-y"></div></div><div class="n2-pop">&#9994; 1999</div>');
 
   // ===== 11. split-flap tee sheet =====
   var CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:-';
